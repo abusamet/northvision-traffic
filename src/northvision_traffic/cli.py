@@ -12,7 +12,7 @@ from . import __version__
 from .alerts import AlertRouter
 from .analytics import HeatmapGrid, summarize
 from .cameras import CameraConfig, CameraRegistry
-from .dashboard import generate_dashboard_html
+from .dashboard import generate_dashboard_html, write_dashboard_json
 from .events import EventEngine
 from .bd_traffic import BDRuleEngine, HornObservation, Lane
 from .models import BBox, Detection
@@ -29,6 +29,11 @@ def run_demo(frames: int = 16) -> dict:
                               "camera.example.local", path="/stream1",
                               username_env="NORTHVISION_CAM1_USER",
                               password_env="NORTHVISION_CAM1_PASSWORD"))
+    for cid, name, host in [
+            ("cam-2", "North Intersection (fictional)", "cam2.example.local"),
+            ("cam-3", "Market Crossing (fictional)", "cam3.example.local"),
+            ("cam-4", "Depot Yard (fictional)", "cam4.example.local")]:
+        registry.add(CameraConfig(cid, name, host, path="/stream1"))
     zone = Zone("gate-zone", "Gate Zone",
                 [(0, 150), (640, 150), (640, 720), (0, 720)], "cam-1")
     tripwire = Tripwire("gate-line", "Gate Line", (320, 720), (320, 0), "cam-1")
@@ -114,9 +119,20 @@ def run_demo(frames: int = 16) -> dict:
             "red_light_case": red_case.case_id if red_case else None,
             "overspeed_case": speed_case.case_id if speed_case else None,
             "bd_violations": [v.to_dict() for v in bd_violations],
-            "_dashboard": generate_dashboard_html(
+            "_dashboard_kwargs": dict(
                 summary=summary, events=all_events, cameras=registry.list(),
-                heatmap=heatmap, pending_cases=len(cases.list()))}
+                heatmap=heatmap, cases=cases.list(),
+                camera_status={
+                    "cam-1": {"status": "online", "fps": 25,
+                              "resolution": "1920x1080"},
+                    "cam-2": {"status": "online", "fps": 25,
+                              "resolution": "1920x1080"},
+                    "cam-3": {"status": "warning", "fps": 12,
+                              "resolution": "1280x720"},
+                    "cam-4": {"status": "offline"}},
+                camera_locations={  # fictional Dhaka-area pins
+                    "cam-1": (23.8103, 90.4125), "cam-2": (23.8223, 90.3654),
+                    "cam-3": (23.7937, 90.4066), "cam-4": (23.7806, 90.2792)})}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -127,18 +143,28 @@ def main(argv: list[str] | None = None) -> int:
     demo = sub.add_parser("demo", help="run the offline synthetic demo")
     demo.add_argument("--frames", type=int, default=16)
     demo.add_argument("--json", action="store_true")
-    dash = sub.add_parser("dashboard", help="write demo dashboard HTML")
+    dash = sub.add_parser("dashboard",
+                          help="write v0.2.0 dashboard HTML (+ optional JSON)")
     dash.add_argument("--out", default="dashboard.html")
+    dash.add_argument("--json-out", default=None,
+                      help="also write dashboard data JSON to this path")
+    dash.add_argument("--frames", type=int, default=16)
+    dash.add_argument("--title", default="NorthVision Traffic")
     args = parser.parse_args(argv)
 
     if args.command == "dashboard":
-        result = run_demo()
-        Path(args.out).write_text(result.pop("_dashboard"), encoding="utf-8")
+        kwargs = run_demo(args.frames).pop("_dashboard_kwargs")
+        Path(args.out).write_text(
+            generate_dashboard_html(title=args.title, **kwargs),
+            encoding="utf-8")
         print(f"Dashboard written to {args.out}")
+        if args.json_out:
+            write_dashboard_json(args.json_out, title=args.title, **kwargs)
+            print(f"Dashboard data written to {args.json_out}")
         return 0
     # default + demo
     result = run_demo(getattr(args, "frames", 16))
-    result.pop("_dashboard")
+    result.pop("_dashboard_kwargs")
     if getattr(args, "json", False):
         print(json.dumps(result, indent=2, default=str))
         return 0
