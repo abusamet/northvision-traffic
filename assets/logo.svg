@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img" aria-label="NorthVision Traffic logo">
+  <title>NorthVision Traffic — compass-camera mark</title>
+  <!-- Compass rose (True North) fused with a camera lens. Navy/gold brand. -->
+  <circle cx="32" cy="32" r="29" fill="#0b1f3a" stroke="#c9a227" stroke-width="3"/>
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#274574" stroke-width="1"/>
+  <path d="M32 7 L38 26 L32 21 L26 26 Z" fill="#c9a227"/>
+  <path d="M32 57 L26 38 L32 43 L38 38 Z" fill="#31598f"/>
+  <path d="M7 32 L26 26 L21 32 L26 38 Z" fill="#31598f"/>
+  <path d="M57 32 L38 38 L43 32 L38 26 Z" fill="#31598f"/>
+  <circle cx="32" cy="32" r="11" fill="#071528" stroke="#f4f1e6" stroke-width="3"/>
+  <circle cx="32" cy="32" r="5" fill="#c9a227"/>
+  <circle cx="36" cy="28" r="1.8" fill="#f4f1e6"/>
+</svg>

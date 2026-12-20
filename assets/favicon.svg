@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="NorthVision Traffic favicon">
+  <title>NorthVision Traffic favicon</title>
+  <!-- Simplified compass-camera mark, legible at 16px. -->
+  <rect width="64" height="64" rx="14" fill="#0b1f3a"/>
+  <path d="M32 6 L39 27 L32 21 L25 27 Z" fill="#c9a227"/>
+  <path d="M32 58 L25 37 L32 43 L39 37 Z" fill="#31598f"/>
+  <path d="M6 32 L27 25 L21 32 L27 39 Z" fill="#31598f"/>
+  <path d="M58 32 L37 39 L43 32 L37 25 Z" fill="#31598f"/>
+  <circle cx="32" cy="32" r="10" fill="#071528" stroke="#f4f1e6" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="4.5" fill="#c9a227"/>
+</svg>
