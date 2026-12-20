@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northvision-traffic"
+version = "0.1.0"
+description = "AI camera VMS + Bangladesh traffic prototype: YOLO pipeline, tracking, zones, events, alerts, analytics, BD rule flags, and human-approved case drafts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abu Samet Ibna Haque" }]
+keywords = ["video-management", "yolo", "object-detection", "tracking", "computer-vision", "bangladesh", "traffic-enforcement"]
+dependencies = []
+
+[project.optional-dependencies]
+yolo = ["ultralytics"]
+
+[project.scripts]
+northvision-traffic = "northvision_traffic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
