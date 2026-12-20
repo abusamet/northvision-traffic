@@ -149,8 +149,8 @@ class DesignAssetsTest(unittest.TestCase):
 
     def test_version_bumped(self):
         import northvision_traffic
-        self.assertEqual(northvision_traffic.__version__, "0.2.0")
-        self.assertIn('version = "0.2.0"',
+        self.assertEqual(northvision_traffic.__version__, "0.2.1")
+        self.assertIn('version = "0.2.1"',
                       (ROOT / "pyproject.toml").read_text())
         self.assertIn("## 0.2.0", (ROOT / "CHANGELOG.md").read_text())
 
