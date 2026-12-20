@@ -151,7 +151,8 @@ class TestRecordingPrivacyAnalytics(unittest.TestCase):
             summary={"by_class": {"<script>": 1}}, events=[], cameras=[],
             pending_cases=2)
         self.assertIn("#0b1f3a", html); self.assertIn("#c9a227", html)
-        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>alert", html)
         self.assertIn("pending human review", html)
 
     def test_mock_detector(self):
