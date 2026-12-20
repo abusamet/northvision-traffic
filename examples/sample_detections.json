@@ -1,0 +1,1 @@
+{"camera_id":"cam-1","detections":[{"class":"person","confidence":0.92,"xyxy":[100,200,150,340]},{"class":"car","confidence":0.88,"xyxy":[300,260,470,380]},{"class":"motorcycle","confidence":0.81,"xywh":[520,280,70,110]},{"class":"rickshaw","confidence":0.77,"cxcywh":[220,420,90,120]}],"timestamp":0.0}
