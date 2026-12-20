@@ -604,7 +604,7 @@ def generate_dashboard_html(*, title: str = "NorthVision Traffic",
   <p class="muted">Drafts only — an officer must approve or reject in the case
   system. This dashboard cannot fine or issue.</p></section>
 </div></div>
-<footer>Generated locally by NorthVision Traffic v0.2.0. Single file, no
+<footer>Generated locally by NorthVision Traffic. Single file, no
 external assets. Stream URLs masked; credentials stay in environment
 variables. Enforcement case drafts require human officer approval.</footer>
 <script type="application/json" id="nv-dashboard-data">{embedded}</script>

@@ -10,7 +10,7 @@ from .traffic import (CaseDraft, CaseManager, CaseStatus, OverspeedDetector,
                       RedLightDetector, SignalState, SignalTimeline,
                       SpeedCalibration, SpeedLimit, estimate_speed_kmh)
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["__version__", "BBox", "Detection", "class_group", "normalize_class",
            "parse_coco_json", "parse_yolo_json", "parse_yolo_txt",
            "KalmanLite", "Track", "Tracker", "TrackState",

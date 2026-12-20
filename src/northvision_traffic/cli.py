@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--frames", type=int, default=16)
     demo.add_argument("--json", action="store_true")
     dash = sub.add_parser("dashboard",
-                          help="write v0.2.0 dashboard HTML (+ optional JSON)")
+                          help="write dashboard HTML (+ optional JSON)")
     dash.add_argument("--out", default="dashboard.html")
     dash.add_argument("--json-out", default=None,
                       help="also write dashboard data JSON to this path")
