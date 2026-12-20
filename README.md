@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="NorthVision Traffic logo" width="120"></p>
+
 # NorthVision Traffic
 
 ![NorthVision Traffic banner](assets/banner.svg)
@@ -47,7 +49,12 @@ are ready.
   and produce a redaction plan (pixelate / blur / blackout).
 - **Analytics** — heat-map grid, peak hours, counts per class, group,
   camera, and zone.
-- **Dashboard** — generated static HTML in navy/gold, no external assets.
+- **Dashboard (v0.2.0)** — clean, minimal, professional dark navy/gold
+  operator console in one generated HTML file: KPI cards, camera grid
+  tiles with status, SVG camera map with pins, live event feed,
+  case-draft review queue, SVG analytics charts, and search/filter.
+  Same data exports as JSON (`dashboard --json-out`). Design system,
+  logo, and favicon in `assets/` + `docs/brand.md`; no external assets.
 - **YOLO adapter** — optional Ultralytics import with an actionable error
   when absent; deterministic mock detector for tests and the demo.
 - **Bangladesh traffic rules** — vehicle classes for the local mix
@@ -118,6 +125,7 @@ PYTHONPATH=src python -m northvision_traffic demo
 # Same demo as JSON, and the dashboard generator
 PYTHONPATH=src python -m northvision_traffic demo --json
 PYTHONPATH=src python -m northvision_traffic dashboard --out dashboard.html
+PYTHONPATH=src python -m northvision_traffic dashboard --out dashboard.html --json-out dashboard.json
 
 # Or the example script
 python examples/demo.py

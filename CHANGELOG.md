@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0
+
+- Dashboard rebuilt as a clean, minimal, professional dark navy/gold
+  operator console (single generated HTML, no external assets): KPI
+  cards, camera grid tiles with status, SVG map with camera pins,
+  live event feed, case-draft review queue (human officer gate kept —
+  Approve/Reject disabled in UI), SVG analytics charts (by class,
+  events by type, peak hours, heat map), and client-side
+  search/filter (text, severity, status, camera).
+- Dashboard data export: `build_dashboard_data()` /
+  `export_dashboard_json()` / `write_dashboard_json()`, embedded JSON
+  in the HTML, and CLI `dashboard --json-out PATH [--frames N]
+  [--title T]`. Demo now registers four fictional cameras with
+  status/locations for the grid and map.
+- Full design A–Z: `assets/logo.svg` compass-camera mark,
+  `assets/favicon.svg`, refreshed `assets/banner.svg` with logo,
+  `docs/brand.md` brand guidelines (colours, typography, spacing),
+  CSS design-system tokens/components in the dashboard, logo at the
+  top of the README.
+
 ## 0.1.0
 
 - Initial release: YOLO/COCO detection parsing, multi-camera registry with
