@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+- Professional polish for public use: QUICKSTART.md (5-minute run,
+  Windows notes), install options (clone / pip / GitHub / `[yolo]`
+  extra), FAQ & troubleshooting, sample-data example, dashboard
+  preview asset, README table of contents + CI/release badges,
+  security & privacy section, richer issue/PR templates.
+- Every README/QUICKSTART command verified by actually running it;
+  fixed placeholder clone URL.
+
 ## 0.2.0
 
 - Dashboard rebuilt as a clean, minimal, professional dark navy/gold

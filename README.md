@@ -4,10 +4,12 @@
 
 ![NorthVision Traffic banner](assets/banner.svg)
 
+[![CI](https://github.com/abusamet/northvision-traffic/actions/workflows/ci.yml/badge.svg)](https://github.com/abusamet/northvision-traffic/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-0b1f3a)
 ![License](https://img.shields.io/badge/license-MIT-c9a227)
 ![Dependencies](https://img.shields.io/badge/core%20deps-stdlib%20only-0b1f3a)
 ![Status](https://img.shields.io/badge/status-prototype-c9a227)
+[![Release](https://img.shields.io/github/v/release/abusamet/northvision-traffic?color=c9a227)](https://github.com/abusamet/northvision-traffic/releases)
 
 **One flagship prototype: AI camera VMS + Bangladesh traffic enforcement
 drafts.** YOLO-format detection in; tracked objects, zone/tripwire rules,
@@ -16,6 +18,23 @@ Bangladesh traffic rule checks (wrong-way, lane discipline, no-parking,
 zebra-crossing priority, helmet/seatbelt and horn-zone flags, EN/BN) and
 red-light/overspeed case drafts behind a mandatory human officer gate. Original, stdlib-only Python; the detector itself is an adapter, so
 the whole pipeline runs and tests offline on synthetic detections.
+
+> **New here? Start with the [5-minute Quickstart](QUICKSTART.md)** — no
+> camera, GPU, or API key needed. Stuck? See the
+> [FAQ / troubleshooting](docs/faq.md).
+
+![Dashboard preview](assets/dashboard-preview.svg)
+
+## Table of contents
+
+- [Why](#why) · [Features](#features) ·
+  [Traffic enforcement drafts](#traffic-enforcement-drafts-human-approval-mandatory) ·
+  [Architecture](#architecture) · [Install](#install) ·
+  [Quick start](#quick-start) · [Examples](#examples) ·
+  [Security & privacy](#security--privacy) ·
+  [Prompts guide](#prompts-guide) ·
+  [Honest limitations](#honest-limitations) · [Roadmap](#roadmap) ·
+  [Contributing](#contributing) · [License](#license)
 
 ## Why
 
@@ -49,7 +68,7 @@ are ready.
   and produce a redaction plan (pixelate / blur / blackout).
 - **Analytics** — heat-map grid, peak hours, counts per class, group,
   camera, and zone.
-- **Dashboard (v0.2.0)** — clean, minimal, professional dark navy/gold
+- **Dashboard** — clean, minimal, professional dark navy/gold
   operator console in one generated HTML file: KPI cards, camera grid
   tiles with status, SVG camera map with pins, live event feed,
   case-draft review queue, SVG analytics charts, and search/filter.
@@ -111,38 +130,59 @@ cameras (RTSP registry) → detector adapter (mock / YOLO)
   → recording index + retention
 ```
 
-## Quick start
+## Install
 
-Requires Python 3.11+. No dependencies for the core pipeline.
+Requires **Python 3.11+**. The core pipeline has **zero dependencies**
+(standard library only) and is not on PyPI — install from source:
 
 ```bash
-git clone <your-fork-url> northvision-traffic
+# Option 1: clone, no install (fastest to try)
+git clone https://github.com/abusamet/northvision-traffic.git
 cd northvision-traffic
 
-# Run the offline demo (synthetic detections, end to end)
-PYTHONPATH=src python -m northvision_traffic demo
+# Option 2: install from the clone (adds the northvision-traffic command)
+python3 -m venv .venv && source .venv/bin/activate
+pip install .
 
-# Same demo as JSON, and the dashboard generator
-PYTHONPATH=src python -m northvision_traffic demo --json
-PYTHONPATH=src python -m northvision_traffic dashboard --out dashboard.html
-PYTHONPATH=src python -m northvision_traffic dashboard --out dashboard.html --json-out dashboard.json
+# Option 3: install straight from GitHub
+pip install git+https://github.com/abusamet/northvision-traffic.git
 
-# Or the example script
-python examples/demo.py
-
-# Test suite (stdlib unittest, no network)
-PYTHONPATH=src python -m unittest discover -s tests -v
+# Optional: real YOLO detection (pulls in ultralytics)
+pip install ".[yolo]"
 ```
 
-The demo prints detection/event counts, tripwire in/out, dry-run alert
-count, five Bangladesh rule flags (EN/BN), and four case drafts —
-red-light, overspeed, wrong-way, and no-parking — all `pending_review`,
-explicitly not issued.
+Windows: use `python` instead of `python3`, activate the venv with
+`.venv\Scripts\activate`, and in PowerShell set
+`$env:PYTHONPATH = "src"` instead of the `PYTHONPATH=src` prefix below.
+
+## Quick start
+
+```bash
+# Run the offline demo (synthetic detections, end to end)
+PYTHONPATH=src python3 -m northvision_traffic demo
+
+# Same demo as JSON
+PYTHONPATH=src python3 -m northvision_traffic demo --json
+
+# Generate the dashboard, then open dashboard.html in your browser
+PYTHONPATH=src python3 -m northvision_traffic dashboard --out dashboard.html --json-out dashboard.json
+
+# Or, if you installed it:
+northvision-traffic demo
+northvision-traffic dashboard --out dashboard.html
+
+# Example scripts
+python3 examples/demo.py
+PYTHONPATH=src python3 examples/from_sample_data.py
+
+# Test suite (stdlib unittest, no network)
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
 
 ### Using real YOLO detection (optional)
 
 ```bash
-pip install ultralytics
+pip install ".[yolo]"   # or: pip install ultralytics
 cp .env.example .env   # fill values locally; never commit .env
 # set NORTHVISION_YOLO_WEIGHTS to your downloaded weights path
 ```
@@ -173,6 +213,29 @@ for step in range(6):
                              zones=[zone], timestamp=step * 10.0)
     print(step, [e.event_type for e in events])
 ```
+
+## Examples
+
+- [`examples/demo.py`](examples/demo.py) — full offline demo.
+- [`examples/from_sample_data.py`](examples/from_sample_data.py) +
+  [`examples/sample_detections.json`](examples/sample_detections.json) —
+  parse your own YOLO-format detections and run tracking, zones, and
+  events over them. Copy the JSON shape for your detector output.
+
+## Security & privacy
+
+- **Secrets stay in environment variables** (names in `.env.example`);
+  never commit a real `.env`, RTSP password, bot token, or webhook
+  secret. Camera URLs are masked in every display/export path.
+- **Alerts are dry-run by default** — payloads are built, nothing is
+  sent, unless you supply a sender and explicitly disable dry-run.
+- **Privacy masking + retention:** define mask polygons for private
+  areas, limit recording retention, and control access to evidence
+  frames/recordings as sensitive personal data.
+- **Human gate:** case drafts can never fine or issue automatically;
+  an officer must approve with id + reason, and every decision is
+  audit-logged.
+- Report vulnerabilities privately — see [SECURITY.md](SECURITY.md).
 
 ## Prompts guide
 
@@ -212,6 +275,8 @@ for step in range(6):
 - Persistent storage backends for tracks, events, and case drafts.
 - Operator review UI for the case-draft approval queue.
 - Calibration tooling for speed estimation ground-plane setup.
+- Plate OCR adapter reference implementation (operator-supplied model).
+- Config-file driven camera/zone/rule setup for non-programmers.
 
 ## Contributing
 

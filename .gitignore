@@ -11,3 +11,4 @@ recordings/
 evidence/
 dashboard.html
 .pytest_cache/
+dashboard.json
